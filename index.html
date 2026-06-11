@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김민서 | 포트폴리오</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-color: #0f172a;
+            --card-color: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(255, 255, 255, 0.05);
+            --point-color: #14b8a6;
+            --point-hover: #38bdf8;
+            --text-main: #e2e8f0;
+            --text-sub: #94a3b8;
+            --font-title: 'Montserrat', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--point-color);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link:hover, .nav-link:focus {
+            color: var(--point-color);
+            outline: none;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 8rem 1.5rem 4rem 1.5rem;
+            background: radial-gradient(circle at 15% 30%, rgba(20, 184, 166, 0.15) 0%, transparent 40%),
+                        radial-gradient(circle at 85% 70%, rgba(56, 189, 248, 0.15) 0%, transparent 40%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            font-family: var(--font-title);
+            color: var(--point-color);
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .hero-title {
+            font-family: var(--font-title);
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-title span {
+            color: transparent;
+            background: linear-gradient(to right, var(--point-color), var(--point-hover));
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .hero-desc {
+            color: var(--text-sub);
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--point-color), #0d9488);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.875rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            min-height: 48px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 20px rgba(20, 184, 166, 0.3);
+        }
+
+        .cta-btn:hover, .cta-btn:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(20, 184, 166, 0.5);
+            outline: none;
+        }
+
+        /* Sections General */
+        section {
+            padding: 6rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: var(--font-title);
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 4px;
+            background-color: var(--point-color);
+            margin: 0.75rem auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Profile Glassmorphism Card */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .glass-card {
+            background: var(--card-color);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(20, 184, 166, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--point-color);
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .info-content h3 {
+            font-size: 0.875rem;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-content p {
+            font-size: 1.125rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        /* Preferences & Status Cards */
+        .likes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .like-card {
+            background: var(--card-color);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .like-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(20, 184, 166, 0.3);
+        }
+
+        .like-card i {
+            font-size: 2rem;
+            color: var(--point-hover);
+            margin-bottom: 1rem;
+        }
+
+        .like-card p {
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--card-border);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            color: var(--text-sub);
+            font-size: 0.875rem;
+        }
+
+        /* Scroll Animation Target */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design Map */
+        @media (max-width: 767px) {
+            .nav-menu {
+                position: fixed;
+                top: 73px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 73px);
+                background: rgba(15, 23, 42, 0.95);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 3rem;
+                gap: 2.5rem;
+                transition: left 0.4s ease;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-desc {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .profile-container {
+                gap: 3rem;
+            }
+            .hero-title {
+                font-size: 4rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            section {
+                padding: 8rem 1.5rem;
+            }
+            .profile-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="nav-container" aria-label="메인 네비게이션">
+            <a href="#" class="logo">MINSEO.K</a>
+            <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="메뉴 열기">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#preferences" class="nav-link">Interests</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="hero-tag">Creative & Professional</span>
+            <h1 class="hero-title">안녕하세요,<br><span>김민서</span>입니다.</h1>
+            <p class="hero-desc">끊임없는 탐구와 몰입을 통해 가치를 만들어내며, 정교하고 세련된 사용자 경험을 설계하는 전문가를 지향합니다.</p>
+            <a href="#about" class="cta-btn" aria-label="김민서 소개 섹션으로 이동">자세히 알아보기 <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i></a>
+        </div>
+    </section>
+
+    <section id="about" class="fade-in">
+        <h2 class="section-title">About Me</h2>
+        <div class="profile-container">
+            <div class="glass-card">
+                <div class="profile-grid">
+                    
+                    <div class="info-item">
+                        <div class="info-icon" aria-hidden="true">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>이름</h3>
+                            <p>김민서</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon" aria-hidden="true">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>이메일</h3>
+                            <p>minseo.dev@example.com</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon" aria-hidden="true">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>MBTI</h3>
+                            <p>INTJ <span style="font-size: 0.85rem; color: var(--point-color); font-weight:normal;">(용의주도한 전략가)</span></p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon" aria-hidden="true">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>혈액형</h3>
+                            <p>A형</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon" aria-hidden="true">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>취미</h3>
+                            <p>공상과학 소설 분석 & 시티팝 수집</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon" aria-hidden="true">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>좋아하는 것</h3>
+                            <p>미니멀리즘 아키텍처, 묵직한 에스프레소</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="preferences" class="fade-in">
+        <h2 class="section-title">Core Interests</h2>
+        <div class="likes-grid">
+            <div class="like-card">
+                <i class="fa-solid fa-code" aria-hidden="true"></i>
+                <p>클린 코드 & 최적화</p>
+            </div>
+            <div class="like-card">
+                <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                <p>새로운 기술 스택 탐구</p>
+            </div>
+            <div class="like-card">
+                <i class="fa-solid fa-chart-simple" aria-hidden="true"></i>
+                <p>논리적 문제 해결</p>
+            </div>
+            <div class="like-card">
+                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                <p>인터랙티브 웹 디자인</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 김민서. All Rights Reserved. Designed with passion.</p>
+    </footer>
+
+    <script>
+        // Hamburger Menu Logic
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const menuIcon = menuToggle.querySelector('i');
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = navMenu.classList.contains('active');
+            navMenu.classList.toggle('active');
+            menuToggle.setAttribute('aria-expanded', !isOpen);
+            
+            if (!isOpen) {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            } else {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Close menu when clicking nav links on mobile
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                    menuIcon.classList.remove('fa-xmark');
+                    menuIcon.classList.add('fa-bars');
+                }
+            });
+        });
+
+        // Intersection Observer for Fade-in Animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const appearanceOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const appearanceObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, appearanceOptions);
+
+        fadeElements.forEach(element => {
+            appearanceObserver.observe(element);
+        });
+    </script>
+</body>
+</html>
